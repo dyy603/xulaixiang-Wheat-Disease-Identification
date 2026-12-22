@@ -1,4 +1,4 @@
-# Dual-Attention RegNet for Wheat Disease Recognition
+<img width="507" height="145" alt="image" src="https://github.com/user-attachments/assets/f1058f0c-5e82-42ef-a107-725dd962b927" /># Dual-Attention RegNet for Wheat Disease Recognition
 
 >官方 PyTorch 实现 | 论文发表于 Plant Biotechnology Reports 期刊，标题：《Dual-Attention RegNet for Wheat Disease Recognition》
 
@@ -26,7 +26,8 @@
 
 ### 3.1 数据集概况
 
-数据集来源于小麦种植基地，包含原始图像（141 张）和通过 GAN 生成的增强图像（5,699 张），共计 **5,840 张**。覆盖四个类别：健康、叶锈病、白粉病、壳针孢叶枯病。划分比例为训练:验证:测试 = 3:1:1。
+我们的数据集一部分来自在河南省小麦种植地下通过手机相机采集的原始数据，另一部分来自在采集的原始数据集基础上通过深度学习生成对抗网络模型pix2pix生成的。
+包含原始图像（141 张）和通过 GAN 生成的增强图像（5,699 张），共计 **5,840 张**。覆盖四个类别：健康、叶锈病、白粉病、壳针孢叶枯病。划分比例为训练:验证:测试 = 3:1:1。
 
 | 类别 | 训练集 | 验证集 | 测试集 | 总计 |
 |------|--------|--------|--------|------|
@@ -40,25 +41,11 @@
 请将图像按以下目录结构放置（图像为 RGB 格式，统一 resize 至 224×224）：
 
 ```text
-Wheat3/
-├── train/
-│ ├── healthy/
-│ ├── leaf_rust/
-│ ├── powdery_mildew/
-│ └── septoria/
-├── val/
-│ ├── healthy/
-│ ├── leaf_rust/
-│ ├── powdery_mildew/
-│ └── septoria/
-└── test/
-├── healthy/
-├── leaf_rust/
-├── powdery_mildew/
-└── septoria/
+wheat2/
+├── Original2/                 # 河南省小麦种植地手机相机实地采集的原始图像（141 张）
+└── Augmented/                 # 基于原始图像由 pix2pix 模型生成的增强图像（5,699 张）
 ```
-通过网盘分享的文件：wheat3.zip
-链接: https://pan.baidu.com/s/1hdrZkE19nNrg9tRL0ZjJhA
+数据获取：已上传至 GitHub 仓库
 ## 4. 实验环境配置
 
 ### 4.1 依赖安装
@@ -163,10 +150,9 @@ print(f"Test Accuracy: {test_acc:.4f}")
 ## 7.项目文件结构
 ```bash
 wheat-disease-recognition/
-├── WheatDataset/                # 小麦病害数据集（按类别分文件夹）
-│   ├── train/
-│   ├── val/
-│   └── test/
+├──── wheat2/                      # GitHub 上传的原始与生成数据目录
+│   ├── Original2/               # 河南省实地手机拍摄原始数据（141 张）
+│   └── Augmented/               # pix2pix 生成增强数据（5,699 张）
 ├── weights3/                    # 训练保存的模型权重
 ├── model3.py                    # 模型定义（含改进 RegNet + DAT + GAT）
 ├── train3.py                    # 训练脚本
