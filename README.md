@@ -25,7 +25,7 @@
 ## 3. 实验数据集：Wheat Disease Dataset
 
 ### 3.1 数据集概况
-本实验参考开源数据集为 Wheat Plant Diseases（网址：(https://www.kaggle.com/datasets/kushagra3204/wheat-plant-diseases)）。
+部分样本取自开源数据集 Wheat Plant Diseases（网址：(https://www.kaggle.com/datasets/kushagra3204/wheat-plant-diseases)），该部分样本参与模型训练，但不纳入主要定量评价。
 
 实验数据集由两部分组成：一部分是在河南省小麦种植区使用手机相机采集的原始图像；另一部分基于采集得到的原始图像，采用 pix2pix 生成对抗网络生成扩充样本。
 
