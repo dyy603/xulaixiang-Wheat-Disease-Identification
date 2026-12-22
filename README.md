@@ -1,4 +1,4 @@
-<img width="507" height="145" alt="image" src="https://github.com/user-attachments/assets/f1058f0c-5e82-42ef-a107-725dd962b927" /># Dual-Attention RegNet for Wheat Disease Recognition
+# Dual-Attention RegNet for Wheat Disease Recognition
 
 >官方 PyTorch 实现 | 论文发表于 Plant Biotechnology Reports 期刊，标题：《Dual-Attention RegNet for Wheat Disease Recognition》
 
